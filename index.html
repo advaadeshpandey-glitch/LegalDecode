@@ -1770,7 +1770,7 @@ const LEGALDECODE_API =
       <span>Legal<em>Decode</em></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
 
     <ul class="links" id="navLinks">
       <li><a href="#about">ABOUT</a></li>
@@ -2939,32 +2939,7 @@ function loadCMS(){
 loadCMS();
 
 
-/* MOBILE NAVIGATION */
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-
-  const open = navLinks.classList.toggle("open");
-
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.textContent = open ? "×" : "☰";
-
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-
-  });
-
-});
-
+/* Navigation is controlled once by the accessible slide-out menu controller below. */
 
 /* KNOWLEDGE CENTER TABS */
 
