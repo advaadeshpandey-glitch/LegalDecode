@@ -1701,6 +1701,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
  .hero-photo img{height:290px}
 }
 
+
+/* ENTRY DISCLAIMER + FULL-SITE MENU REDESIGN */
+.menu-toggle{display:grid!important;place-items:center;margin-left:auto;width:48px;height:48px;border:1px solid var(--gold);background:var(--navy);color:#fff;font-size:1.45rem;line-height:1}
+.nav{gap:20px}
+#navLinks.links{display:none!important;position:fixed!important;z-index:1450;top:0!important;right:0!important;left:auto!important;width:min(390px,88vw);height:100dvh;max-height:100dvh;overflow:auto;padding:105px 30px 35px!important;margin:0!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;background:#091827!important;color:#fff!important;border:0!important;box-shadow:-18px 0 55px #0005;list-style:none}
+#navLinks.links.open{display:flex!important}
+#navLinks.links li{width:100%;border-bottom:1px solid #ffffff24}
+#navLinks.links a{display:block;padding:14px 2px;color:#fff!important;font-family:"DM Sans",sans-serif;font-size:.92rem;letter-spacing:.04em}
+#navLinks.links a:hover{color:var(--gold)!important}
+.menu-shade{position:fixed;inset:0;z-index:1400;background:#06111dcc;opacity:0;visibility:hidden;transition:.2s}
+.menu-shade.open{opacity:1;visibility:visible}
+.entry-gate{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#071522f5,#102a40f5);overflow:auto}
+.entry-card{width:min(760px,100%);max-height:min(90dvh,900px);overflow:auto;background:#fffdf8;border:1px solid #c8a45d;box-shadow:0 30px 90px #0008;padding:clamp(25px,5vw,52px)}
+.entry-brand{display:flex;align-items:center;gap:13px;margin-bottom:28px}
+.entry-brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #c8a45d;color:#987637;font-family:"Playfair Display",serif;font-size:1.15rem}
+.entry-brand strong{font-family:"Playfair Display",serif;color:#091827;font-size:1.5rem}
+.entry-kicker{color:#987637;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.entry-card h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 20px;color:#091827;line-height:1.15}
+.entry-card p,.entry-card li{color:#526170;font-size:.94rem;line-height:1.8}
+.entry-terms{padding:18px 20px;background:#f4efe5;border-left:3px solid #c8a45d;margin:22px 0}
+.entry-check{display:flex;gap:12px;align-items:flex-start;margin:22px 0;color:#172330;font-size:.9rem}
+.entry-check input{margin-top:5px;accent-color:#091827;width:18px;height:18px;flex:none}
+.entry-actions{display:flex;gap:12px;flex-wrap:wrap}
+.entry-actions button{min-height:48px;padding:12px 24px;border:1px solid #091827;font-weight:700}
+.entry-accept{background:#091827;color:white}
+.entry-exit{background:transparent;color:#091827}
+.entry-gate[hidden]{display:none!important}
+body.gate-locked{overflow:hidden}
+@media(max-width:600px){.entry-card{padding:25px 21px}.entry-actions button{flex:1}}
+
 </style>
 
 <script>
@@ -1711,6 +1741,27 @@ const LEGALDECODE_API =
 </head>
 
 <body>
+<div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-card">
+    <div class="entry-brand"><span class="entry-brand-mark">LD</span><strong>LegalDecode</strong></div>
+    <div class="entry-kicker">Website access notice</div>
+    <h1 id="entryTitle">Please read before you proceed</h1>
+    <p>As required by the applicable professional conduct framework, this website is intended only to provide basic information about LegalDecode, its advocates, areas of practice and publicly available legal resources.</p>
+    <div class="entry-terms">
+      <p><strong>Important notice</strong></p>
+      <ul>
+        <li>The information on this website is general in nature and is not legal advice or a substitute for consultation on the facts and documents of a particular matter.</li>
+        <li>Accessing or viewing this website does not create an advocate–client relationship.</li>
+        <li>This website is not intended to solicit work, advertise legal services or invite any person to engage the firm.</li>
+        <li>Visitors who access this website do so voluntarily, for their own information. No assurance is given regarding the outcome of any matter.</li>
+      </ul>
+    </div>
+    <label class="entry-check"><input type="checkbox" id="entryConsent"><span>I have read and understood the above notice and wish to proceed to the website.</span></label>
+    <div class="entry-actions"><button class="entry-accept" id="entryAgree" type="button" disabled>I Agree &amp; Enter</button><button class="entry-exit" id="entryExit" type="button">I Do Not Agree</button></div>
+  </div>
+</div>
+<div class="menu-shade" id="menuShade" aria-hidden="true"></div>
+
 
 <header>
   <div class="container nav">
@@ -1719,7 +1770,7 @@ const LEGALDECODE_API =
       <span>Legal<em>Decode</em></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-label="Open navigation" aria-expanded="false">☰</button>
 
     <ul class="links" id="navLinks">
       <li><a href="#about">ABOUT</a></li>
@@ -3345,6 +3396,50 @@ document.getElementById("partnerLogin").addEventListener("click", openLegalDecod
 const teamCmsLogin = document.getElementById("teamCmsLogin");
 if(teamCmsLogin) teamCmsLogin.addEventListener("click", openLegalDecodeCMS);
 
+
+
+/* FIRST-VISIT DISCLAIMER GATE */
+(function(){
+  const gate=document.getElementById("entryGate");
+  const consent=document.getElementById("entryConsent");
+  const agree=document.getElementById("entryAgree");
+  const exit=document.getElementById("entryExit");
+  const acceptedKey="legaldecode_entry_notice_2026_v1";
+  if(!gate||!consent||!agree||!exit)return;
+  let accepted=false;
+  try{accepted=localStorage.getItem(acceptedKey)==="accepted"}catch(e){}
+  if(accepted){gate.hidden=true}else{document.body.classList.add("gate-locked")}
+  consent.addEventListener("change",()=>{agree.disabled=!consent.checked});
+  agree.addEventListener("click",()=>{
+    if(!consent.checked)return;
+    try{localStorage.setItem(acceptedKey,"accepted")}catch(e){}
+    gate.hidden=true;document.body.classList.remove("gate-locked");
+  });
+  exit.addEventListener("click",()=>{
+    gate.innerHTML='<div class="entry-card"><div class="entry-brand"><span class="entry-brand-mark">LD</span><strong>LegalDecode</strong></div><h1>Access not continued</h1><p>You chose not to agree to the website notice. You may close this browser tab.</p></div>';
+  });
+})();
+
+/* DESKTOP + MOBILE SLIDE-OUT NAVIGATION */
+(function(){
+  const toggle=document.getElementById("menuToggle");
+  const links=document.getElementById("navLinks");
+  const shade=document.getElementById("menuShade");
+  if(!toggle||!links||!shade)return;
+  function setOpen(open){
+    links.classList.toggle("open",open);
+    shade.classList.toggle("open",open);
+    toggle.setAttribute("aria-expanded",String(open));
+    toggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+    toggle.textContent=open?"×":"☰";
+    shade.setAttribute("aria-hidden",String(!open));
+  }
+  toggle.addEventListener("click",()=>setOpen(!links.classList.contains("open")));
+  shade.addEventListener("click",()=>setOpen(false));
+  links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setOpen(false)));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")setOpen(false)});
+  setOpen(false);
+})();
 
 /* FOOTER YEAR */
 
