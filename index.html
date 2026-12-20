@@ -1609,6 +1609,98 @@ footer{
         padding: 18px;
     }
 }
+
+
+
+/* LEGALDECODE REDESIGN — responsive editorial system */
+:root{
+  --ld-navy:#091827;--ld-navy-soft:#142b40;--ld-gold:#c8a45d;
+  --ld-ivory:#f4efe5;--ld-paper:#fffdf8;--ld-ink:#172330;
+}
+body{overflow-x:hidden}
+.container{width:min(1200px,calc(100% - 48px))}
+.section{padding:clamp(68px,8vw,112px) 0}
+header{box-shadow:0 5px 24px rgba(9,24,39,.045)}
+.nav{gap:20px}
+.brand{font-size:1.55rem}
+.hero{padding:clamp(70px,8vw,110px) 0}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(28px,5vw,72px)}
+.hero-photo{width:100%;max-width:440px;margin-inline:auto;padding:12px}
+.hero-photo img{width:100%;height:clamp(330px,42vw,510px);object-fit:contain;object-position:center;background:#f8f3e9}
+.hero-person{padding:17px 8px 7px}
+.section-head{align-items:end}
+.card,.simple-box,.person-card{border-radius:3px}
+.card{padding:clamp(24px,3vw,34px)}
+.practice-grid{gap:18px}
+.practice-grid .card{min-height:100%;border-top:2px solid var(--ld-gold)}
+.team-grid,#partnersGrid,#associatesGrid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch
+}
+.person-card{
+ display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;
+ background:var(--ld-paper);border:1px solid #ded5c6;
+ box-shadow:0 10px 28px rgba(9,24,39,.055)
+}
+.person-image{
+ width:100%;height:clamp(250px,28vw,360px);min-height:0;padding:18px;
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background:linear-gradient(145deg,#f7f2e9,#e9e0d1);
+ border-right:0;border-bottom:1px solid #ded5c6
+}
+.person-image img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;object-position:center center;border:0;border-radius:2px
+}
+.person-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:26px}
+.person-body .role{align-self:flex-start}
+.person-body h3{font-size:clamp(1.35rem,2vw,1.8rem);overflow-wrap:anywhere}
+.person-body p{font-size:.94rem;line-height:1.8;overflow-wrap:anywhere}
+.profile-meta{margin-top:auto;padding-top:16px}
+.subhead{margin:58px 0 26px}
+#team .section-head{margin-bottom:38px}
+#team .team-admin-link{display:inline-flex;margin-top:18px;padding:10px 15px;border:1px solid var(--ld-gold);color:var(--ld-navy);font-size:.82rem;font-weight:700}
+#team .team-admin-link:hover{background:var(--ld-navy);color:#fff}
+#associatesGrid .empty{grid-column:1/-1}
+.contact-grid{align-items:stretch}
+.contact-info{height:100%}
+footer{padding-top:58px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c8a45d;outline-offset:3px}
+@media(max-width:900px){
+ .nav{min-height:72px}.links{gap:12px}
+ .hero-grid{grid-template-columns:1fr  minmax(260px,.8fr)}
+ .hero-photo img{height:390px}
+ .forum-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .container{width:min(100% - 34px,560px)}
+ .section{padding:68px 0}
+ .hero{padding:62px 0 72px}
+ .hero-grid{grid-template-columns:1fr;gap:34px}
+ .hero h1{font-size:clamp(3.1rem,14vw,4.7rem)}
+ .hero-copy{font-size:1rem}
+ .hero-photo{max-width:420px}
+ .hero-photo img{height:340px}
+ .section-head{display:block;margin-bottom:32px}
+ .section-head>p{margin-top:14px}
+ .practice-grid,.forum-grid,.process-grid,.content-grid{grid-template-columns:1fr}
+ .team-grid,#partnersGrid,#associatesGrid{grid-template-columns:1fr;gap:22px}
+ .person-card{max-width:500px;width:100%;margin-inline:auto}
+ .person-image{height:330px;padding:16px}
+ .person-body{padding:23px}
+ .contact-grid{grid-template-columns:1fr;gap:24px}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .commitment{grid-template-columns:1fr;padding:30px}
+ .footer-grid{grid-template-columns:1fr;gap:28px}
+ .float-wa,.ai-launch{right:12px}
+}
+@media(max-width:380px){
+ .container{width:calc(100% - 28px)}
+ .person-image{height:285px}
+ .person-body{padding:19px}
+ .hero-photo img{height:290px}
+}
+
 </style>
 
 <script>
@@ -2043,6 +2135,7 @@ const LEGALDECODE_API =
     </div>
 
     <div class="team-grid" id="partnersGrid"></div>
+    <a class="team-admin-link" href="#partnerLogin" id="teamCmsLogin">Partner / CMS Login · Manage team profiles ↗</a>
 
     <div class="subhead">
       <div class="eyebrow">Legal associates</div>
@@ -2741,8 +2834,19 @@ function loadCMS(){
 
     try{
 
-      if(data && Array.isArray(data.associates) && data.associates.length){
+      // An explicitly empty associates array means the administrator removed all associates.
+      // Do not restore hard-coded profiles after a valid CMS response.
+      if(data && Array.isArray(data.associates)){
         renderAssociates(data.associates);
+      }
+
+      // Partners can also be managed by the CMS if its admin backend exposes a partners array.
+      // Otherwise the existing founding-partner profiles remain as the safe fallback.
+      if(data && Array.isArray(data.partners)){
+        document.getElementById("partnersGrid").innerHTML =
+          data.partners.length
+            ? data.partners.map(renderPerson).join("")
+            : '<div class="empty">Partner profiles are not currently published.</div>';
       }
 
       if(data && Array.isArray(data.articles)){
@@ -3233,17 +3337,13 @@ legalModal.addEventListener("click", event => {
 
 /* PARTNER LOGIN */
 
-document.getElementById("partnerLogin").addEventListener("click", event => {
-
-  event.preventDefault();
-
-  window.open(
-    LEGALDECODE_API + "?page=admin",
-    "_blank",
-    "noopener"
-  );
-
-});
+function openLegalDecodeCMS(event){
+  if(event) event.preventDefault();
+  window.open(LEGALDECODE_API + "?page=admin", "_blank", "noopener");
+}
+document.getElementById("partnerLogin").addEventListener("click", openLegalDecodeCMS);
+const teamCmsLogin = document.getElementById("teamCmsLogin");
+if(teamCmsLogin) teamCmsLogin.addEventListener("click", openLegalDecodeCMS);
 
 
 /* FOOTER YEAR */
