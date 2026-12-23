@@ -19,8 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<style>
-:root{
+<style>:root{
   --navy:#091827;
   --navy2:#142b40;
   --navy3:#20394f;
@@ -1167,570 +1166,15 @@ footer{
   font-size:1.8rem;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:1100px){
-  .links{gap:13px;font-size:.7rem}
-  .hero-grid{gap:40px}
-  .person-card{grid-template-columns:170px minmax(0,1fr)}
-  .person-body{padding:25px}
-  .forum-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-@media(max-width:850px){
-  .nav{min-height:72px}
-  .menu-toggle{display:block}
-  .nav-cta{display:none}
-
-  .links{
-    display:none;
-    position:absolute;
-    top:72px;
-    left:0;
-    right:0;
-    padding:18px 28px;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-  }
-
-  .links.open{display:flex}
-  .links a{display:block;padding:12px 0}
-
-  .hero-grid{grid-template-columns:1fr;gap:38px}
-  .hero-photo{max-width:430px;width:100%;margin:auto}
-  .hero-photo img{height:450px}
-
-  .columns,.commitment,.contact-grid{grid-template-columns:1fr;gap:35px}
-  .practice-grid,.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .team-grid{grid-template-columns:1fr}
-  .section{padding:85px 0}
-}
-
-@media(max-width:600px){
-  body{font-size:15.5px}
-  .container{width:calc(100% - 32px)}
-  .section{padding:70px 0}
-  .section-head{display:block;margin-bottom:32px}
-  .section-head>p{margin-top:14px}
-
-  .hero{padding:60px 0 68px}
-  .hero h1{font-size:clamp(3.3rem,16vw,5rem)}
-  .hero-copy{font-size:1rem}
-  .hero-actions{align-items:stretch;flex-direction:column}
-  .hero-actions .btn{width:100%}
-  .hero-photo img{height:370px}
-
-  .practice-grid,.content-grid{grid-template-columns:1fr}
-  .forum-grid,.process-grid{grid-template-columns:1fr 1fr}
-  .person-card{grid-template-columns:1fr}
-  .person-image{min-height:260px}
-  .person-image img{height:285px;max-height:320px}
-  .person-body{padding:25px}
-  .person-body h3{font-size:1.65rem}
-
-  .commitment{padding:30px}
-  .contact-info{padding:27px}
-  .form-grid{grid-template-columns:1fr}
-  .form-group.full{grid-column:auto}
-  .footer-grid{grid-template-columns:1fr;gap:25px}
-  .search-row{flex-direction:column}
-  .float-wa{right:12px;bottom:12px}
-  .ai-launch{right:12px;bottom:68px}
-}
-
-@media(max-width:380px){
-  .forum-grid,.process-grid{grid-template-columns:1fr}
-  .hero-photo img{height:320px}
-  .brand{font-size:1.2rem}
-  .brand-mark{width:40px;height:40px}
-}
-  /* =========================================
-   LEGALDECODE — PREMIUM RESPONSIVE TEAM CARDS
-   Applies to Partners and Associates
-========================================= */
-
-/* Two cards per row on laptop and larger screens */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    align-items: stretch;
-}
-
-/* Premium vertical profile card */
-.person-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-    position: relative;
-    background: #fffdf8;
-    border: 1px solid #ded5c6;
-    border-radius: 3px;
-    box-shadow: 0 10px 30px rgba(9, 24, 39, 0.07);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.person-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 42px rgba(9, 24, 39, 0.12);
-}
-
-/* Gold accent along the left edge */
-.person-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 3px;
-    background: #c8a45d;
-    z-index: 2;
-}
-
-/* Full-width photo panel */
-.person-image {
-    width: 100%;
-    height: 310px;
-    min-height: 0;
-    padding: 18px 18px 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    overflow: hidden;
-    background: linear-gradient(145deg, #f4efe5, #e8e0d2);
-    border-bottom: 1px solid #e5dccd;
-}
-
-/* Keep the complete portrait visible without cropping */
-.person-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-}
-
-/* Profile information */
-.person-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    padding: 26px 28px 28px;
-    background: #fffdf8;
-}
-
-/* Role / designation label */
-.person-body .role {
-    display: inline-block;
-    align-self: flex-start;
-    margin-bottom: 10px;
-    padding: 5px 9px;
-    color: #987637;
-    background: #f8f3e7;
-    border: 1px solid #eee5d1;
-    font-size: 0.65rem;
-    font-weight: 700;
-    line-height: 1.5;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-/* Advocate's name */
-.person-body h3 {
-    margin: 0 0 14px;
-    color: #091827;
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.45rem, 2vw, 1.8rem);
-    font-weight: 600;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-}
-
-/* Short professional description */
-.person-body p {
-    margin: 0 0 18px;
-    color: #596675;
-    font-size: 0.91rem;
-    line-height: 1.8;
-}
-
-/* Practice areas / qualifications */
-.profile-meta {
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid #e5dccd;
-    color: #987637;
-    font-size: 0.7rem;
-    line-height: 1.8;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-
-/* Give partner and associate sections consistent spacing */
-.subhead {
-    margin: 55px 0 28px;
-}
-
-/* Tablet and smaller laptop screens */
-@media (max-width: 850px) {
-    .team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .person-image {
-        height: 280px;
-        padding: 14px 14px 0;
-    }
-
-    .person-body {
-        padding: 22px 20px 24px;
-    }
-}
-
-/* Mobile phones */
-@media (max-width: 600px) {
-    .team-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    .person-card {
-        width: 100%;
-        max-width: 460px;
-        margin-inline: auto;
-    }
-
-    .person-image {
-        height: 300px;
-        padding: 16px 16px 0;
-    }
-
-    .person-body {
-        padding: 22px 22px 24px;
-    }
-
-    .person-body h3 {
-        font-size: 1.6rem;
-    }
-
-    .person-body p {
-        font-size: 0.9rem;
-        line-height: 1.75;
-    }
-
-    .profile-meta {
-        font-size: 0.68rem;
-    }
-}
-
-/* Very narrow phones */
-@media (max-width: 380px) {
-    .person-image {
-        height: 265px;
-    }
-
-    .person-body {
-        padding: 19px;
-    }
-}
-  /* ===== LEGALDECODE TEAM — PREMIUM RESPONSIVE LAYOUT ===== */
-
-#partnersGrid,
-#associatesGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    align-items: stretch;
-}
-
-/* Premium vertical profile card */
-#partnersGrid .person-card,
-#associatesGrid .person-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-    background: #fffdf8;
-    border: 1px solid #ded5c6;
-    border-radius: 3px;
-    box-shadow: 0 12px 32px rgba(9, 24, 39, 0.07);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-#partnersGrid .person-card:hover,
-#associatesGrid .person-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 42px rgba(9, 24, 39, 0.12);
-}
-
-/* Consistent photo panel */
-#partnersGrid .person-image,
-#associatesGrid .person-image {
-    width: 100%;
-    height: 320px;
-    min-height: 320px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    overflow: hidden;
-    background: linear-gradient(145deg, #f4efe5, #e9e1d2);
-    border-bottom: 1px solid #ded5c6;
-}
-
-#partnersGrid .person-image img,
-#associatesGrid .person-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-}
-
-/* Profile text */
-#partnersGrid .person-body,
-#associatesGrid .person-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    padding: 26px;
-}
-
-#partnersGrid .person-body .role,
-#associatesGrid .person-body .role {
-    display: inline-block;
-    align-self: flex-start;
-    margin-bottom: 10px;
-    padding: 5px 9px;
-    background: #f4efe5;
-    border: 1px solid #e5dccb;
-    color: #987637;
-    font-size: 10px;
-    line-height: 1.5;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-#partnersGrid .person-body h3,
-#associatesGrid .person-body h3 {
-    margin: 0 0 14px;
-    font-size: clamp(1.35rem, 2vw, 1.8rem);
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-}
-
-#partnersGrid .person-body p,
-#associatesGrid .person-body p {
-    margin: 0;
-    color: #596675;
-    font-size: 0.91rem;
-    line-height: 1.75;
-    overflow-wrap: anywhere;
-}
-
-/* Practice areas / qualifications */
-#partnersGrid .profile-meta,
-#associatesGrid .profile-meta {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #e5dccb;
-    color: #987637;
-    font-size: 0.68rem;
-    line-height: 1.8;
-    letter-spacing: 0.055em;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
-
-/* Tablet and mobile */
-@media (max-width: 700px) {
-    #partnersGrid,
-    #associatesGrid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-
-    #partnersGrid .person-card,
-    #associatesGrid .person-card {
-        width: 100%;
-        max-width: 520px;
-        margin: 0 auto;
-    }
-
-    #partnersGrid .person-image,
-    #associatesGrid .person-image {
-        height: 340px;
-        min-height: 340px;
-        padding: 16px;
-    }
-
-    #partnersGrid .person-body,
-    #associatesGrid .person-body {
-        padding: 22px;
-    }
-
-    #partnersGrid .person-body h3,
-    #associatesGrid .person-body h3 {
-        font-size: 1.55rem;
-    }
-
-    #partnersGrid .person-body p,
-    #associatesGrid .person-body p {
-        font-size: 0.92rem;
-        line-height: 1.75;
-    }
-}
-
-/* Small mobile screens */
-@media (max-width: 380px) {
-    #partnersGrid .person-image,
-    #associatesGrid .person-image {
-        height: 290px;
-        min-height: 290px;
-    }
-
-    #partnersGrid .person-body,
-    #associatesGrid .person-body {
-        padding: 18px;
-    }
-}
-
-
-
-/* LEGALDECODE REDESIGN — responsive editorial system */
-:root{
-  --ld-navy:#091827;--ld-navy-soft:#142b40;--ld-gold:#c8a45d;
-  --ld-ivory:#f4efe5;--ld-paper:#fffdf8;--ld-ink:#172330;
-}
-body{overflow-x:hidden}
-.container{width:min(1200px,calc(100% - 48px))}
-.section{padding:clamp(68px,8vw,112px) 0}
-header{box-shadow:0 5px 24px rgba(9,24,39,.045)}
-.nav{gap:20px}
-.brand{font-size:1.55rem}
-.hero{padding:clamp(70px,8vw,110px) 0}
-.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(28px,5vw,72px)}
-.hero-photo{width:100%;max-width:440px;margin-inline:auto;padding:12px}
-.hero-photo img{width:100%;height:clamp(330px,42vw,510px);object-fit:contain;object-position:center;background:#f8f3e9}
-.hero-person{padding:17px 8px 7px}
-.section-head{align-items:end}
-.card,.simple-box,.person-card{border-radius:3px}
-.card{padding:clamp(24px,3vw,34px)}
-.practice-grid{gap:18px}
-.practice-grid .card{min-height:100%;border-top:2px solid var(--ld-gold)}
-.team-grid,#partnersGrid,#associatesGrid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch
-}
-.person-card{
- display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;
- background:var(--ld-paper);border:1px solid #ded5c6;
- box-shadow:0 10px 28px rgba(9,24,39,.055)
-}
-.person-image{
- width:100%;height:clamp(250px,28vw,360px);min-height:0;padding:18px;
- display:flex;align-items:center;justify-content:center;overflow:hidden;
- background:linear-gradient(145deg,#f7f2e9,#e9e0d1);
- border-right:0;border-bottom:1px solid #ded5c6
-}
-.person-image img{
- display:block;width:100%;height:100%;max-width:100%;max-height:100%;
- object-fit:contain;object-position:center center;border:0;border-radius:2px
-}
-.person-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:26px}
-.person-body .role{align-self:flex-start}
-.person-body h3{font-size:clamp(1.35rem,2vw,1.8rem);overflow-wrap:anywhere}
-.person-body p{font-size:.94rem;line-height:1.8;overflow-wrap:anywhere}
-.profile-meta{margin-top:auto;padding-top:16px}
-.subhead{margin:58px 0 26px}
-#team .section-head{margin-bottom:38px}
-#team .team-admin-link{display:inline-flex;margin-top:18px;padding:10px 15px;border:1px solid var(--ld-gold);color:var(--ld-navy);font-size:.82rem;font-weight:700}
-#team .team-admin-link:hover{background:var(--ld-navy);color:#fff}
-#associatesGrid .empty{grid-column:1/-1}
-.contact-grid{align-items:stretch}
-.contact-info{height:100%}
-footer{padding-top:58px}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c8a45d;outline-offset:3px}
-@media(max-width:900px){
- .nav{min-height:72px}.links{gap:12px}
- .hero-grid{grid-template-columns:1fr  minmax(260px,.8fr)}
- .hero-photo img{height:390px}
- .forum-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:700px){
- .container{width:min(100% - 34px,560px)}
- .section{padding:68px 0}
- .hero{padding:62px 0 72px}
- .hero-grid{grid-template-columns:1fr;gap:34px}
- .hero h1{font-size:clamp(3.1rem,14vw,4.7rem)}
- .hero-copy{font-size:1rem}
- .hero-photo{max-width:420px}
- .hero-photo img{height:340px}
- .section-head{display:block;margin-bottom:32px}
- .section-head>p{margin-top:14px}
- .practice-grid,.forum-grid,.process-grid,.content-grid{grid-template-columns:1fr}
- .team-grid,#partnersGrid,#associatesGrid{grid-template-columns:1fr;gap:22px}
- .person-card{max-width:500px;width:100%;margin-inline:auto}
- .person-image{height:330px;padding:16px}
- .person-body{padding:23px}
- .contact-grid{grid-template-columns:1fr;gap:24px}
- .form-grid{grid-template-columns:1fr}
- .form-group.full{grid-column:auto}
- .commitment{grid-template-columns:1fr;padding:30px}
- .footer-grid{grid-template-columns:1fr;gap:28px}
- .float-wa,.ai-launch{right:12px}
-}
-@media(max-width:380px){
- .container{width:calc(100% - 28px)}
- .person-image{height:285px}
- .person-body{padding:19px}
- .hero-photo img{height:290px}
-}
-
-
-/* ENTRY DISCLAIMER + FULL-SITE MENU REDESIGN */
-.menu-toggle{display:grid!important;place-items:center;margin-left:auto;width:48px;height:48px;border:1px solid var(--gold);background:var(--navy);color:#fff;font-size:1.45rem;line-height:1}
-.nav{gap:20px}
-#navLinks.links{display:none!important;position:fixed!important;z-index:1450;top:0!important;right:0!important;left:auto!important;width:min(390px,88vw);height:100dvh;max-height:100dvh;overflow:auto;padding:105px 30px 35px!important;margin:0!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;background:#091827!important;color:#fff!important;border:0!important;box-shadow:-18px 0 55px #0005;list-style:none}
-#navLinks.links.open{display:flex!important}
-#navLinks.links li{width:100%;border-bottom:1px solid #ffffff24}
-#navLinks.links a{display:block;padding:14px 2px;color:#fff!important;font-family:"DM Sans",sans-serif;font-size:.92rem;letter-spacing:.04em}
-#navLinks.links a:hover{color:var(--gold)!important}
-.menu-shade{position:fixed;inset:0;z-index:1400;background:#06111dcc;opacity:0;visibility:hidden;transition:.2s}
-.menu-shade.open{opacity:1;visibility:visible}
-.entry-gate{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#071522f5,#102a40f5);overflow:auto}
-.entry-card{width:min(760px,100%);max-height:min(90dvh,900px);overflow:auto;background:#fffdf8;border:1px solid #c8a45d;box-shadow:0 30px 90px #0008;padding:clamp(25px,5vw,52px)}
-.entry-brand{display:flex;align-items:center;gap:13px;margin-bottom:28px}
-.entry-brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #c8a45d;color:#987637;font-family:"Playfair Display",serif;font-size:1.15rem}
-.entry-brand strong{font-family:"Playfair Display",serif;color:#091827;font-size:1.5rem}
-.entry-kicker{color:#987637;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.entry-card h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 20px;color:#091827;line-height:1.15}
-.entry-card p,.entry-card li{color:#526170;font-size:.94rem;line-height:1.8}
-.entry-terms{padding:18px 20px;background:#f4efe5;border-left:3px solid #c8a45d;margin:22px 0}
-.entry-check{display:flex;gap:12px;align-items:flex-start;margin:22px 0;color:#172330;font-size:.9rem}
-.entry-check input{margin-top:5px;accent-color:#091827;width:18px;height:18px;flex:none}
-.entry-actions{display:flex;gap:12px;flex-wrap:wrap}
-.entry-actions button{min-height:48px;padding:12px 24px;border:1px solid #091827;font-weight:700}
-.entry-accept{background:#091827;color:white}
-.entry-exit{background:transparent;color:#091827}
-.entry-gate[hidden]{display:none!important}
-body.gate-locked{overflow:hidden}
-@media(max-width:600px){.entry-card{padding:25px 21px}.entry-actions button{flex:1}}
-
+/* Consolidated responsive rules */
+@media(max-width:1100px){.links{gap:13px;font-size:.7rem}.hero-grid{gap:40px}.person-card{grid-template-columns:170px minmax(0,1fr)}.person-body{padding:25px}.forum-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.nav{min-height:72px}.menu-toggle{display:block}.nav-cta{display:none}.links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 28px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{display:block;padding:12px 0}.hero-grid{grid-template-columns:1fr;gap:38px}.hero-photo{max-width:430px;width:100%;margin:auto}.hero-photo img{height:450px}.columns,.commitment,.contact-grid{grid-template-columns:1fr;gap:35px}.practice-grid,.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-grid{grid-template-columns:1fr}.section{padding:85px 0}}
+@media(max-width:600px){body{font-size:15.5px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}.container{width:calc(100% - 32px)}.section{padding:70px 0}.section-head{display:block;margin-bottom:32px}.section-head>p{margin-top:14px}.hero{padding:60px 0 68px}.hero h1{font-size:clamp(3.3rem,16vw,5rem)}.hero-copy{font-size:1rem}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .btn{width:100%}.hero-photo img{height:370px}.practice-grid,.content-grid{grid-template-columns:1fr}.forum-grid,.process-grid{grid-template-columns:1fr 1fr}.person-card{grid-template-columns:1fr}.person-image{min-height:260px}.person-image img{height:285px;max-height:320px}.person-body{padding:25px}.person-body h3{font-size:1.65rem}.commitment{padding:30px}.contact-info{padding:27px}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}.footer-grid{grid-template-columns:1fr;gap:25px}.search-row{flex-direction:column}.float-wa,.ai-launch{display:none!important}.mobile-bottom-bar{display:grid}}
+@media(max-width:380px){.forum-grid,.process-grid{grid-template-columns:1fr}.hero-photo img{height:320px}.brand{font-size:1.2rem}.brand-mark{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+#practice .card{padding-top:27px}.practice-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:15px;border:1px solid var(--gold);color:var(--gold2);font-size:1.25rem}.practice-search-wrap{margin:-18px 0 28px;max-width:560px}.practice-search{width:100%;padding:13px 15px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}.practice-search:focus{outline:2px solid #d8c18a;outline-offset:1px}.practice-empty{display:none;grid-column:1/-1;padding:20px;border:1px dashed var(--line);color:var(--muted)}
+.forum-strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.forum-strip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.forum-strip-item{padding:22px 25px;border-right:1px solid var(--line)}.forum-strip-item:last-child{border-right:0}.forum-strip-item strong{display:block;color:var(--navy);font-family:"Playfair Display",Georgia,serif;font-size:1.05rem}.forum-strip-item span{color:var(--muted);font-size:.85rem}.mobile-bottom-bar{display:none}
+@media(max-width:600px){.forum-strip-grid{grid-template-columns:1fr}.forum-strip-item{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.forum-strip-item:last-child{border-bottom:0}.mobile-bottom-bar{position:fixed;z-index:1250;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:rgba(255,253,248,.98);border-top:1px solid var(--line);box-shadow:0 -5px 24px #09182716}.mobile-bottom-bar a,.mobile-bottom-bar button{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px;border:0;background:transparent;color:var(--navy);font-size:.65rem;font-weight:700}.mobile-bottom-bar .bar-icon{font-size:1.12rem;line-height:1.2;color:var(--gold2)}}
 </style>
 
 <script>
@@ -1782,7 +1226,7 @@ const LEGALDECODE_API =
       <li><a href="#contact">CONTACT</a></li>
     </ul>
 
-    <a class="btn primary nav-cta" href="#contact">Request Consultation</a>
+    <a class="btn primary nav-cta" href="#contact">Contact</a>
   </div>
 </header>
 
@@ -1806,7 +1250,7 @@ const LEGALDECODE_API =
       </p>
 
       <div class="hero-actions">
-        <a class="btn gold" href="#contact">Request a Consultation ↗</a>
+        <a class="btn gold" href="#contact">Contact ↗</a>
         <a class="btn outline" href="tel:+917007724581">Call +91 70077 24581</a>
       </div>
 
@@ -1829,7 +1273,11 @@ const LEGALDECODE_API =
 
   </div>
 </section>
-
+<div class="forum-strip" aria-label="LegalDecode working principles"><div class="container forum-strip-grid">
+<div class="forum-strip-item"><strong>Careful Preparation</strong><span>Fact-led assessment and legal research.</span></div>
+<div class="forum-strip-item"><strong>Clear Communication</strong><span>Legal issues explained in accessible terms.</span></div>
+<div class="forum-strip-item"><strong>Responsible Advocacy</strong><span>Professional responsibility in every matter.</span></div>
+</div></div>
 <!-- ABOUT -->
 
 <section class="section" id="about">
@@ -1933,10 +1381,11 @@ const LEGALDECODE_API =
       </p>
     </div>
 
+    <div class="practice-search-wrap"><label class="small-note" for="practiceSearch">Search practice areas</label><input class="practice-search" id="practiceSearch" type="search" placeholder="Search criminal, property, banking…" autocomplete="off"></div>
     <div class="practice-grid">
 
       <article class="card">
-        <div class="num">01 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">⚖</div><div class="num">01 / PRACTICE AREA</div>
         <h3>Criminal Law</h3>
         <p>
           Assistance in criminal matters involving complaints, FIR-related issues,
@@ -1948,7 +1397,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">02 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">▤</div><div class="num">02 / PRACTICE AREA</div>
         <h3>SARFAESI Matters</h3>
         <p>
           Assistance in matters arising under the SARFAESI framework, including
@@ -1960,7 +1409,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">03 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">₹</div><div class="num">03 / PRACTICE AREA</div>
         <h3>Banking &amp; Financial Laws</h3>
         <p>
           Legal assistance in banking and financial disputes, recovery-related
@@ -1972,7 +1421,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">04 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">⌂</div><div class="num">04 / PRACTICE AREA</div>
         <h3>Property Disputes</h3>
         <p>
           Assistance in property-related disputes concerning title, possession,
@@ -1984,7 +1433,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">05 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">◇</div><div class="num">05 / PRACTICE AREA</div>
         <h3>Family Court Matters</h3>
         <p>
           Assistance in family-related proceedings, including matrimonial
@@ -1996,7 +1445,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">06 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">§</div><div class="num">06 / PRACTICE AREA</div>
         <h3>Civil Matters</h3>
         <p>
           Assistance in civil suits, contractual disputes, injunctions,
@@ -2008,7 +1457,7 @@ const LEGALDECODE_API =
       </article>
 
       <article class="card">
-        <div class="num">07 / PRACTICE AREA</div>
+        <div class="practice-icon" aria-hidden="true">▣</div><div class="num">07 / PRACTICE AREA</div>
         <h3>Service Matters</h3>
         <p>
           Assistance in service-related disputes concerning employment conditions,
@@ -2587,7 +2036,13 @@ const LEGALDECODE_API =
 
   </div>
 </footer>
-
+<nav class="mobile-bottom-bar" aria-label="Mobile quick navigation">
+<a href="#home"><span class="bar-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+<a href="#practice"><span class="bar-icon" aria-hidden="true">⚖</span><span>Practice</span></a>
+<a href="#team"><span class="bar-icon" aria-hidden="true">♙</span><span>People</span></a>
+<button type="button" id="mobileAssistantLaunch"><span class="bar-icon" aria-hidden="true">✦</span><span>Assistant</span></button>
+<a href="#contact"><span class="bar-icon" aria-hidden="true">✉</span><span>Contact</span></a>
+</nav>
 <a class="float-wa"
    href="https://wa.me/917007724581"
    target="_blank"
@@ -2982,7 +2437,7 @@ const ACTS = [
   "Constitution of India",
   "Consumer Protection Act, 2019",
   "Code of Civil Procedure, 1908",
-  "Code of Criminal Procedure, 1973",
+  "Code of Criminal Procedure, 1973 (Repealed — replaced by Bharatiya Nagarik Suraksha Sanhita, 2023)",
   "Family Courts Act, 1984",
   "Hindu Marriage Act, 1955",
   "Hindu Succession Act, 1956",
@@ -3172,13 +2627,25 @@ ${matter}`;
 });
 
 
+const practiceSearch=document.getElementById("practiceSearch");
+if(practiceSearch){
+ const practiceCards=[...document.querySelectorAll("#practice .practice-grid .card")];
+ const emptyPractice=document.createElement("div");emptyPractice.className="practice-empty";emptyPractice.textContent="No matching practice area found.";
+ document.querySelector("#practice .practice-grid").appendChild(emptyPractice);
+ practiceSearch.addEventListener("input",()=>{
+  const q=practiceSearch.value.trim().toLowerCase();let visible=0;
+  practiceCards.forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.hidden=!match;if(match)visible++;});
+  emptyPractice.style.display=visible?"none":"block";
+ });
+}
+
 /* BASIC KEYWORD-BASED INFORMATION HELPER
    This is not a generative AI system. */
 
 const answerMap = [
 
   [
-    /criminal|fir|bail|arrest|criminal law/i,
+    /\b(?:criminal|fir|bail|arrest)\b|\bcriminal law\b/i,
     "Criminal matters may involve complaint or FIR stage, investigation, bail, trial or other remedies. The appropriate step depends on the facts, procedural stage and applicable law."
   ],
 
@@ -3256,6 +2723,11 @@ function closeAI(){
 }
 
 document.getElementById("aiClose").addEventListener("click", closeAI);
+document.getElementById("mobileAssistantLaunch")?.addEventListener("click", () => {
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  document.getElementById("aiInput").focus();
+});
 
 
 const messages = document.getElementById("aiMessages");
